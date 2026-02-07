@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zemzad Technologies</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f6f9fc;color:#222;line-height:1.6}
+
+/* Splash */
+#splash{
+position:fixed;inset:0;
+background:#0d6efd;
+display:flex;align-items:center;justify-content:center;
+color:#fff;font-size:32px;font-weight:bold;
+z-index:9999;
+}
+
+/* Navbar */
+header{
+position:fixed;top:0;width:100%;
+background:#fff;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+z-index:1000;
+}
+nav{
+max-width:1200px;margin:auto;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 20px;
+}
+nav h1{color:#0d6efd}
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+nav a:hover{color:#0d6efd}
+
+/* Sections */
+section{
+max-width:1200px;
+margin:auto;
+padding:100px 20px 60px;
+}
+
+/* Hero */
+.hero{
+padding-top:140px;
+}
+.hero h2{font-size:36px;color:#0d6efd}
+.hero p{font-size:18px;max-width:700px;margin:15px 0}
+.btn{
+display:inline-block;
+background:#0d6efd;
+color:#fff;
+padding:12px 22px;
+border-radius:6px;
+text-decoration:none;
+font-weight:600;
+}
+.btn:hover{background:#0b5ed7}
+
+/* Grid & Cards */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+.card{
+background:#fff;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+transition:.3s ease;
+cursor:pointer;
+}
+.card h3{color:#0d6efd;margin-bottom:10px}
+
+/* SELECTED SERVICE EFFECT (ONLY THIS FEATURE ADDED) */
+.card.active{
+transform:translateY(-15px);
+box-shadow:0 18px 45px rgba(13,110,253,.25);
+border:2px solid #0d6efd;
+}
+
+/* Reveal animation */
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:.7s ease;
+}
+.reveal.active{
+opacity:1;
+transform:none;
+}
+
+/* Footer */
+footer{
+background:#0d6efd;
+color:#fff;
+text-align:center;
+padding:30px 20px;
+margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Splash -->
+<div id="splash">Zemzad Technologies</div>
+
+<header>
+<nav>
+<h1>Zemzad Technologies</h1>
+<div>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero reveal active">
+<h2>Building Professional Software & AI Solutions</h2>
+<p>
+Zemzad Technologies is a modern technology company focused on software
+development, application development, and artificial intelligence systems.
+We build reliable, smooth, and professional digital products.
+</p>
+<a href="#services" class="btn">Explore Our Services</a>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 style="color:#0d6efd;margin-bottom:20px">Services</h2>
+<div class="card" onclick="selectService(this)">
+<h3>Zembolt Ai</h3>
+<p>
+Zembolt AI is the official AI product of Zemzad Technologies.
+It is currently under active development and will be released soon
+with intelligent, fast, and secure features.
+</p>
+</div>
+<br>
+<div class="card" onclick="selectService(this)">
+  <h3 style="color:#0d6efd;">Bitvault Antivirus</h3>
+  <p>
+    Bitvault Antivirus is a powerful and secure protection tool currently
+    under development by Zemzad Technologies. It is designed to provide
+    real-time protection, smart threat detection, and fast performance
+    to keep your devices safe.
+  </p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+<h2 style="color:#0d6efd;margin-bottom:20px">About Us</h2>
+<div class="card" onclick="selectService(this)">
+<h3 style="color:#0d6efd;">About Zemzad Technologies And CEO</h3>
+<p>
+Md Zain Didgur is the founder of Zemzad Technologies, a growing technology brand focused on building modern, innovative, and user-friendly digital solutions. He has a strong passion for software development, web design, and artificial intelligence, and he is continuously working on new projects that combine creativity with real-world functionality.
+<br>
+
+<br>
+Many of his projects are currently under development and will be launched soon as part of the expanding Zemzad Technologies portfolio. His focus is on creating smart, reliable, and future-ready websites, applications, and AI-powered tools.
+<br>
+
+<br>
+Through dedication, continuous learning, and innovation, Md Zain Didgur aims to build high-quality digital products and establish Zemzad Technologies as a trusted technology brand.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+<h2 style="color:#0d6efd;margin-bottom:20px">Contact</h2>
+<div class="card" onclick="selectService(this)">
+<p>Email: <strong>zemzadtech@gmail.com</strong></p>
+</section>
+
+<footer>
+© 2026 Zemzad Technologies. All rights reserved.
+</footer>
+
+<script>
+// Splash
+setTimeout(()=>{
+document.getElementById("splash").style.display="none";
+},1500);
+
+// Reveal on scroll
+const reveals=document.querySelectorAll(".reveal");
+function reveal(){
+reveals.forEach(r=>{
+const top=r.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+r.classList.add("active");
+}
+});
+}
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
+
+// Service selection (ONLY feature you asked)
+function selectService(card){
+document.querySelectorAll('.card').forEach(c=>{
+c.classList.remove('active');
+});
+card.classList.add('active');
+}
+</script>
+
+</body>
+</html>
